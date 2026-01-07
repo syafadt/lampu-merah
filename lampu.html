@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Lampu Merah</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f2f2f2;
+        }
+
+        .traffic-light {
+            background: #222;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80px;
+            text-align: center;
+        }
+
+        .light {
+            width: 50px;
+            height: 50px;
+            margin: 10px auto;
+            border-radius: 50%;
+            background: #555;
+        }
+
+        .red { background: red; }
+        .yellow { background: yellow; }
+        .green { background: green; }
+    </style>
+</head>
+<body>
+
+<div class="traffic-light">
+    <div id="red" class="light"></div>
+    <div id="yellow" class="light"></div>
+    <div id="green" class="light"></div>
+</div>
+
+<script>
+    function turnOff() {
+        document.getElementById("red").className = "light";
+        document.getElementById("yellow").className = "light";
+        document.getElementById("green").className = "light";
+    }
+
+    function trafficLight() {
+        turnOff();
+        document.getElementById("red").classList.add("red");
+
+        setTimeout(() => {
+            turnOff();
+            document.getElementById("yellow").classList.add("yellow");
+        }, 3000);
+
+        setTimeout(() => {
+            turnOff();
+            document.getElementById("green").classList.add("green");
+        }, 5000);
+    }
+
+    trafficLight();
+    setInterval(trafficLight, 8000);
+</script>
+
+</body>
+</html>
